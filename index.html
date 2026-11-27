@@ -254,7 +254,7 @@ section{scroll-margin-top:72px;}
 
 /* Flags: less card-like */
 #flags{padding:112px 6%;background:#081E33;}
-.flags-grid{max-width:1040px!important;gap:0;border-top:1px solid rgba(255,255,255,.10);border-left:1px solid rgba(255,255,255,.10);grid-template-columns:repeat(3,1fr);}
+.flags-grid{max-width:1120px!important;gap:0;border-top:1px solid rgba(255,255,255,.10);border-left:1px solid rgba(255,255,255,.10);grid-template-columns:repeat(4,minmax(0,1fr));}
 
 .flags-note{max-width:600px;margin:-36px auto 44px;text-align:center;font-size:12px;line-height:1.7;color:rgba(255,255,255,.38);font-style:italic;letter-spacing:.01em;}
 .flag-card{border:0;border-right:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);border-radius:0;padding:28px 24px;background:transparent;}
@@ -293,10 +293,16 @@ footer{padding:54px 6% 24px;border-top:1px solid rgba(143,180,200,.16);}
   .stats-bar>div:first-child{grid-template-columns:repeat(2,1fr)!important;}
   .stat:not(:last-child)::after{display:none;}
   .stat{padding:24px 12px;}
-  .services-grid,.flags-grid{grid-template-columns:1fr!important;}
+  .services-grid{grid-template-columns:1fr!important;}
+  .flags-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
   .flags-note{margin:-34px auto 34px;max-width:92%;}
   .service-card,.flag-card{border-right:0;}
 }
+
+@media(max-width:520px){.flags-grid{grid-template-columns:1fr!important;}}
+
+/* Text value used in the flag-states statistic */
+.stat-num.stat-word{font-size:clamp(15px,1.6vw,23px);letter-spacing:0;white-space:nowrap;padding-top:8px;}
 
 </style>
 </head>
@@ -482,6 +488,8 @@ footer{padding:54px 6% 24px;border-top:1px solid rgba(143,180,200,.16);}
         <span class="flag-chip" style="font-size:20px;padding:8px 18px;display:inline-flex;align-items:center;gap:8px;">🇧🇸 <span style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.85);">Bahamas</span></span>
         <span class="flag-chip" style="font-size:20px;padding:8px 18px;display:inline-flex;align-items:center;gap:8px;">🇲🇹 <span style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.85);">Malta</span></span>
         <span class="flag-chip" style="font-size:20px;padding:8px 18px;display:inline-flex;align-items:center;gap:8px;">🇨🇾 <span style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.85);">Cyprus</span></span>
+        <span class="flag-chip" style="font-size:20px;padding:8px 18px;display:inline-flex;align-items:center;gap:8px;">🇭🇳 <span style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.85);">Honduras</span></span>
+        <span class="flag-chip" style="font-size:20px;padding:8px 18px;display:inline-flex;align-items:center;gap:8px;">🇸🇲 <span style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.85);">San Marino</span></span>
       </div>
     </div>
   </div>
@@ -489,7 +497,7 @@ footer{padding:54px 6% 24px;border-top:1px solid rgba(143,180,200,.16);}
 
 <div class="stats-bar" style="display:block;">
   <div style="display:grid;grid-template-columns:repeat(4,1fr);">
-    <div class="stat"><div class="stat-num">6</div><div class="stat-label" data-i18n="stat1">Flag States</div></div>
+    <div class="stat"><div class="stat-num stat-word" data-i18n="stat1_num">Different</div><div class="stat-label" data-i18n="stat1">Flags</div></div>
     <div class="stat"><div class="stat-num">6</div><div class="stat-label" data-i18n="stat2">Languages</div></div>
     <div class="stat"><div class="stat-num">100%</div><div class="stat-label" data-i18n="stat3">Online Process</div></div>
     <div class="stat"><div class="stat-num">100%</div><div class="stat-label" data-i18n="stat4">Independent</div></div>
@@ -561,13 +569,13 @@ footer{padding:54px 6% 24px;border-top:1px solid rgba(143,180,200,.16);}
       </ul>
     </div>
     <div class="service-card fade-in">
-      <div class="service-icon">🤖</div>
-      <div class="service-title" data-i18n="s6_title">AI-Powered Assistant</div>
-      <div class="service-desc" data-i18n="s6_desc">Our intelligent assistant guides you through every procedure 24/7 in 6 languages. Instant answers, document checklists and automatic expiry reminders.</div>
+      <div class="service-icon">👥</div>
+      <div class="service-title" data-i18n="s6_title">Dedicated Human Support</div>
+      <div class="service-desc" data-i18n="s6_desc">Speak directly with our team for clear answers, practical guidance and personal assistance throughout your maritime documentation process.</div>
       <ul class="service-list">
-        <li data-i18n="s6_l1">Available 24/7 in EN, ES, IT, DE, FR, 中文</li>
-        <li data-i18n="s6_l2">Document checklists by flag & certificate type</li>
-        <li data-i18n="s6_l3">Deadline guidance & process support</li>
+        <li data-i18n="s6_l1">Direct assistance from real team members</li>
+        <li data-i18n="s6_l2">Guidance on documents and requirements</li>
+        <li data-i18n="s6_l3">Personal updates throughout your case</li>
       </ul>
     </div>
   </div>
@@ -576,16 +584,18 @@ footer{padding:54px 6% 24px;border-top:1px solid rgba(143,180,200,.16);}
 <section id="flags">
   <div class="section-header fade-in">
     <div class="section-eyebrow" style="color:rgba(201,168,76,0.9)" data-i18n="flags_eyebrow">Flag States</div>
-    <h2 class="section-title" data-i18n="flags_title_html">We operate under<br><em style="color:var(--gold)">6 major flag states</em></h2>
-    <p class="section-sub" data-i18n="flags_sub">From the world's largest registry to specialized European flags — full documentation and compliance support across all major maritime registries.</p>
+    <h2 class="section-title" data-i18n="flags_title_html">Documentation support across<br><em style="color:var(--gold)">different flag states</em></h2>
+    <p class="section-sub" data-i18n="flags_sub">We support maritime documentation across a range of flag states, with specialist expertise in Panama (SEGUMAR).</p>
   </div>
-  <div class="flags-grid" style="max-width:900px;margin:0 auto;">
+  <div class="flags-grid" style="max-width:1120px;margin:0 auto;">
     <div class="flag-card fade-in"><div class="flag-emoji">🇵🇦</div><div><div class="flag-name">Panama (SEGUMAR)</div><div class="flag-desc" data-i18n="f1_desc">World's largest registry — our primary specialization via SEGUMAR</div><span class="flag-badge" data-i18n="fb_specialist">Specialist</span></div></div>
     <div class="flag-card fade-in"><div class="flag-emoji">🇱🇷</div><div><div class="flag-name">Liberia</div><div class="flag-desc" data-i18n="f2_desc">2nd largest registry — fast processing and high international standards</div><span class="flag-badge" data-i18n="fb_active">Active</span></div></div>
     <div class="flag-card fade-in"><div class="flag-emoji">🇲🇭</div><div><div class="flag-name">Marshall Islands</div><div class="flag-desc" data-i18n="f3_desc">Major open registry — recognized worldwide for compliance excellence</div><span class="flag-badge" data-i18n="fb_active">Active</span></div></div>
     <div class="flag-card fade-in"><div class="flag-emoji">🇧🇸</div><div><div class="flag-name">Bahamas</div><div class="flag-desc" data-i18n="f4_desc">Popular Caribbean flag — global recognition and competitive fees</div><span class="flag-badge" data-i18n="fb_active">Active</span></div></div>
     <div class="flag-card fade-in"><div class="flag-emoji">🇲🇹</div><div><div class="flag-name">Malta</div><div class="flag-desc" data-i18n="f5_desc">EU flag — Mediterranean operations and European regulatory framework</div><span class="flag-badge" data-i18n="fb_active">Active</span></div></div>
     <div class="flag-card fade-in"><div class="flag-emoji">🇨🇾</div><div><div class="flag-name">Cyprus</div><div class="flag-desc" data-i18n="f6_desc">EU flag — competitive fees and strong European recognition</div><span class="flag-badge" data-i18n="fb_active">Active</span></div></div>
+    <div class="flag-card fade-in"><div class="flag-emoji">🇭🇳</div><div><div class="flag-name">Honduras</div><div class="flag-desc" data-i18n="f7_desc">Central American flag — maritime documentation support</div><span class="flag-badge" data-i18n="fb_available">Available</span></div></div>
+    <div class="flag-card fade-in"><div class="flag-emoji">🇸🇲</div><div><div class="flag-name">San Marino</div><div class="flag-desc" data-i18n="f8_desc">European flag — maritime documentation support</div><span class="flag-badge" data-i18n="fb_available">Available</span></div></div>
   </div>
 </section>
 
@@ -679,7 +689,7 @@ footer{padding:54px 6% 24px;border-top:1px solid rgba(143,180,200,.16);}
         <select name="flag_state">
           <option>Panama (SEGUMAR)</option><option>Liberia</option><option>Marshall Islands</option>
           <option>Bahamas</option><option>Malta</option><option>Cyprus</option>
-          <option>Montenegro</option><option>Belize</option><option>Honduras</option>
+          <option>Montenegro</option><option>Belize</option><option>Honduras</option><option>San Marino</option>
         </select>
       </div>
       <div class="form-row"><label data-i18n="f_msg">Message</label><textarea name="message" placeholder="Describe your situation, urgent embarkation dates, and list the documents you need to submit. We will send you a secure upload link by email." required></textarea></div>
@@ -740,7 +750,7 @@ footer{padding:54px 6% 24px;border-top:1px solid rgba(143,180,200,.16);}
   </div>
   <div class="footer-bottom">
     <div class="footer-copy" data-i18n="footer_copy">© 2026 GLOBAL MARITIME CERTIFICATION. All rights reserved.</div>
-    <div class="footer-flags-row"><span style="font-size:18px">🇵🇦</span><span style="font-size:18px">🇱🇷</span><span style="font-size:18px">🇲🇭</span><span style="font-size:18px">🇧🇸</span><span style="font-size:18px">🇲🇹</span><span style="font-size:18px">🇨🇾</span></div>
+    <div class="footer-flags-row"><span style="font-size:18px">🇵🇦</span><span style="font-size:18px">🇱🇷</span><span style="font-size:18px">🇲🇭</span><span style="font-size:18px">🇧🇸</span><span style="font-size:18px">🇲🇹</span><span style="font-size:18px">🇨🇾</span><span style="font-size:18px">🇭🇳</span><span style="font-size:18px">🇸🇲</span></div>
   </div>
 </footer>
 
@@ -752,7 +762,7 @@ hero_eyebrow:"Independent Maritime Documentation & Certification Services",
 hero_title_html:"Your gateway to<br><em>global maritime</em><br>compliance",
 hero_sub:"Simplifying bureaucratic hurdles to empower seafarers, shipowners and maritime companies to access global opportunities rapidly — with specialist expertise in Panama (SEGUMAR).",
 hero_formula:"One Clear Invoice · Zero Unnecessary Delays · Compliance-Focused Support = Smooth Sailing.",hero_cta1:"Upload Documents →",hero_cta2:"Contact Us",hero_flags_label:"Supporting seafarers with flag-state documentation",
-stat1:"Flag States",stat2:"Languages",stat3:"Online Process",stat4:"Independent",stat_sub:"Professional maritime certification services — wherever you are.",
+stat1_num:"Different",stat1:"Flags",stat2:"Languages",stat3:"Online Process",stat4:"Independent",stat_sub:"Professional maritime certification services — wherever you are.",
 services_eyebrow:"What we do",
 services_title_html:"Comprehensive maritime<br><em>compliance services</em>",
 services_sub:"From individual seafarers to full fleet management — we handle every document, certification and registration with precision and speed.",
@@ -766,13 +776,13 @@ s4_title:"Certified Translation Services",s4_desc:"Professional certified transl
 s4_l1:"STCW certificates, licenses & medical documents",s4_l2:"Crew employment & contractual documentation",s4_l3:"Technical & administrative maritime records",
 s5_title:"Compliance Verification & Training Support",s5_desc:"Structured verification and advisory services to support crew readiness and compliance with international maritime standards.",
 s5_l1:"Verification of sea service & certification validity",s5_l2:"Medical certificate validation",s5_l3:"Guidance on mandatory STCW training",s5_l4:"Support for advanced & safety-related courses",
-s6_title:"AI-Powered Assistant",s6_desc:"Our intelligent assistant guides you through every procedure 24/7 in 6 languages — instant answers, checklists and expiry reminders.",
-s6_l1:"Available 24/7 in EN, ES, IT, DE, FR, 中文",s6_l2:"Document checklists by flag & certificate type",s6_l3:"Deadline guidance & process support",
-flags_eyebrow:"Flag States",flags_title_html:"We operate under<br><em style='color:var(--gold)'>6 major flag states</em>",fb_active:"Active",
-flags_sub:"We provide full maritime documentation and compliance support under Panama registry, ensuring reliable and streamlined operations for our clients.",
+s6_title:"Dedicated Human Support",s6_desc:"Speak directly with our team for clear answers, practical guidance and personal assistance throughout your maritime documentation process.",
+s6_l1:"Direct assistance from real team members",s6_l2:"Guidance on documents and requirements",s6_l3:"Personal updates throughout your case",
+flags_eyebrow:"Flag States",flags_title_html:"Documentation support across<br><em style='color:var(--gold)'>different flag states</em>",fb_active:"Active",
+flags_sub:"We support maritime documentation across a range of flag states, with specialist expertise in Panama (SEGUMAR).",
 f1_desc:"World's largest registry — specialist via SEGUMAR",f2_desc:"2nd largest registry — fast processing",f3_desc:"Major open registry — high international standards",
 f4_desc:"Popular Caribbean flag — global recognition",f5_desc:"EU flag — Mediterranean operations",f6_desc:"EU flag — competitive fees",
-f7_desc:"Growing European registry",f8_desc:"Cost-effective registry option",f9_desc:"Central American registry",
+f7_desc:"Central American flag — maritime documentation support",f8_desc:"European flag — maritime documentation support",f9_desc:"Central American registry",
 fb_specialist:"Specialist",fb_available:"Available",fb_eu:"EU Flag",
 portal_eyebrow:"Client Portal",portal_title_html:"Submit your documents<br><em>simply &amp; securely</em>",
 portal_sub:"Contact us by email or WhatsApp and we will send you a personalised secure access link — your private workspace to upload documents and track your file.",
@@ -800,7 +810,7 @@ hero_eyebrow:"Servicios Independientes de Documentación y Certificación Marít
 hero_title_html:"Tu acceso al<br><em>cumplimiento marítimo</em><br>global",
 hero_sub:"Simplificamos los trámites burocráticos para que marineros, armadores y empresas marítimas accedan a oportunidades globales con rapidez — especialistas en Panamá (SEGUMAR).",
 hero_formula:"Una Factura Clara · Sin Retrasos Innecesarios · Soporte Enfocado en Cumplimiento = Navegación Sin Problemas.",hero_cta1:"Subir Documentos →",hero_cta2:"Contáctenos",hero_flags_label:"Apoyamos a marinos con documentación de bandera",
-stat1:"Banderas",stat2:"Idiomas",stat3:"Proceso Online",stat4:"Independiente",stat_sub:"Servicios profesionales de certificación marítima — donde estés.",
+stat1_num:"Diferentes",stat1:"Banderas",stat2:"Idiomas",stat3:"Proceso Online",stat4:"Independiente",stat_sub:"Servicios profesionales de certificación marítima — donde estés.",
 services_eyebrow:"Qué hacemos",services_title_html:"Servicios integrales de<br><em>cumplimiento marítimo</em>",
 services_sub:"Desde marineros individuales hasta gestión de flotas — manejamos cada documento, certificación y registro con precisión y rapidez.",
 s1_title:"Documentación Marítima y Endorsements",s1_desc:"Apoyo integral para la documentación de marineros y requisitos de bandera en cumplimiento con estándares internacionales.",
@@ -813,13 +823,13 @@ s4_title:"Traducciones Certificadas",s4_desc:"Traducciones certificadas profesio
 s4_l1:"Certificados STCW, licencias y documentos médicos",s4_l2:"Documentación de empleo y contratos de tripulación",s4_l3:"Registros técnicos y administrativos marítimos",
 s5_title:"Verificación y Apoyo en Formación",s5_desc:"Servicios de verificación y asesoramiento para el cumplimiento de la tripulación con estándares marítimos internacionales.",
 s5_l1:"Verificación de servicio de mar y certificaciones",s5_l2:"Validación de certificados médicos",s5_l3:"Orientación en formación STCW obligatoria",s5_l4:"Apoyo para cursos avanzados y de seguridad",
-s6_title:"Asistente con Inteligencia Artificial",s6_desc:"Nuestro asistente inteligente te guía en cada trámite 24/7 en 6 idiomas — respuestas inmediatas, listas de documentos y alertas de vencimiento.",
-s6_l1:"Disponible 24/7 en EN, ES, IT, DE, FR, 中文",s6_l2:"Listas de documentos por bandera y tipo de certificado",s6_l3:"Alertas automáticas de vencimiento",
-flags_eyebrow:"Banderas",flags_title_html:"Operamos bajo<br><em style='color:var(--gold)'>6 grandes banderas</em>",fb_active:"Activo",
-flags_sub:"Ofrecemos documentación marítima completa y soporte de cumplimiento bajo el registro de Panamá, garantizando operaciones confiables para nuestros clientes.",
+s6_title:"Atención Personalizada de Nuestro Equipo",s6_desc:"Habla directamente con nuestro equipo para recibir respuestas claras, orientación práctica y asistencia personalizada durante todo tu proceso de documentación marítima.",
+s6_l1:"Atención directa por parte de nuestro equipo",s6_l2:"Orientación sobre documentos y requisitos",s6_l3:"Actualizaciones personalizadas durante tu trámite",
+flags_eyebrow:"Banderas",flags_title_html:"Apoyo documental para<br><em style='color:var(--gold)'>distintos pabellones</em>",fb_active:"Activo",
+flags_sub:"Ofrecemos apoyo en documentación marítima para distintos pabellones, con especialización en Panamá (SEGUMAR).",
 f1_desc:"Mayor registro del mundo — especialistas vía SEGUMAR",f2_desc:"2° mayor registro — procesamiento rápido",f3_desc:"Registro abierto principal — altos estándares",
 f4_desc:"Bandera caribeña popular — reconocimiento global",f5_desc:"Bandera UE — operaciones mediterráneas",f6_desc:"Bandera UE — tarifas competitivas",
-f7_desc:"Registro europeo en crecimiento",f8_desc:"Opción de registro económica",f9_desc:"Registro centroamericano",
+f7_desc:"Pabellón centroamericano — apoyo en documentación marítima",f8_desc:"Pabellón europeo — apoyo en documentación marítima",f9_desc:"Registro centroamericano",
 fb_specialist:"Especialistas",fb_available:"Disponible",fb_eu:"Bandera UE",
 portal_eyebrow:"Portal Cliente",portal_title_html:"Envía tus documentos<br><em>de forma simple y segura</em>",
 portal_sub:"Contáctanos por email o WhatsApp y te enviaremos un enlace de acceso privado — tu espacio personal para subir documentos y seguir tu expediente.",
@@ -847,7 +857,7 @@ hero_eyebrow:"Servizi Indipendenti di Documentazione e Certificazione Marittima"
 hero_title_html:"Il tuo accesso al<br><em>compliance marittimo</em><br>globale",
 hero_sub:"Semplifichiamo le procedure burocratiche per permettere a marittimi, armatori e aziende di accedere rapidamente alle opportunità globali — con specializzazione in Panama (SEGUMAR).",
 hero_formula:"Una Fattura Chiara · Zero Ritardi Inutili · Supporto Orientato alla Conformità = Navigazione Senza Intoppi.",hero_cta1:"Carica Documenti →",hero_cta2:"Contattaci",hero_flags_label:"Supportiamo i marittimi con documentazione bandiera",
-stat1:"Bandiere",stat2:"Lingue",stat3:"Processo Online",stat4:"Indipendente",stat_sub:"Servizi professionali di certificazione marittima — ovunque tu sia.",
+stat1_num:"Diverse",stat1:"Bandiere",stat2:"Lingue",stat3:"Processo Online",stat4:"Indipendente",stat_sub:"Servizi professionali di certificazione marittima — ovunque tu sia.",
 services_eyebrow:"Cosa facciamo",services_title_html:"Servizi completi di<br><em>compliance marittimo</em>",
 services_sub:"Da marittimi individuali alla gestione di flotte — gestiamo ogni documento, certificazione e registrazione con precisione e rapidità.",
 s1_title:"Documentazione Marittima ed Endorsement",s1_desc:"Supporto completo per la documentazione dei marittimi e i requisiti di stato di bandiera in conformità con gli standard internazionali.",
@@ -860,13 +870,13 @@ s4_title:"Traduzioni Certificate",s4_desc:"Traduzioni certificate professionali 
 s4_l1:"Certificati STCW, licenze e documenti medici",s4_l2:"Documentazione contrattuale della gente di mare",s4_l3:"Documentazione tecnica e amministrativa",
 s5_title:"Verifica Compliance e Supporto Formazione",s5_desc:"Servizi strutturati di verifica e consulenza per supportare la conformità della gente di mare agli standard marittimi internazionali.",
 s5_l1:"Verifica servizio di navigazione e certificazioni",s5_l2:"Validazione certificati medici",s5_l3:"Orientamento sulla formazione STCW obbligatoria",s5_l4:"Supporto per corsi avanzati e di sicurezza",
-s6_title:"Assistente con Intelligenza Artificiale",s6_desc:"Il nostro assistente intelligente guida in ogni procedura 24/7 in 6 lingue — risposte immediate, checklist documenti e promemoria scadenze.",
-s6_l1:"Disponibile 24/7 in EN, ES, IT, DE, FR, 中文",s6_l2:"Checklist documenti per bandiera e tipo di certificato",s6_l3:"Avvisi automatici di scadenza",
-flags_eyebrow:"Bandiere",flags_title_html:"Operiamo sotto<br><em style='color:var(--gold)'>6 grandi bandiere</em>",fb_active:"Attivo",
-flags_sub:"Forniamo documentazione marittima completa e supporto alla compliance sotto il registro di Panama, garantendo operazioni affidabili per i nostri clienti.",
+s6_title:"Assistenza Personalizzata del Nostro Team",s6_desc:"Parla direttamente con il nostro team per ricevere risposte chiare, indicazioni pratiche e assistenza personalizzata durante tutto il processo di documentazione marittima.",
+s6_l1:"Assistenza diretta da parte del nostro team",s6_l2:"Indicazioni su documenti e requisiti",s6_l3:"Aggiornamenti personalizzati sul tuo caso",
+flags_eyebrow:"Bandiere",flags_title_html:"Supporto documentale per<br><em style='color:var(--gold)'>diverse bandiere</em>",fb_active:"Attivo",
+flags_sub:"Offriamo supporto per la documentazione marittima relativa a diverse bandiere, con competenza specialistica su Panama (SEGUMAR).",
 f1_desc:"Il più grande registro del mondo — specialisti tramite SEGUMAR",f2_desc:"2° registro per dimensioni — elaborazione rapida",f3_desc:"Importante registro aperto — alti standard",
 f4_desc:"Popolare bandiera caraibica — riconoscimento globale",f5_desc:"Bandiera UE — operazioni nel Mediterraneo",f6_desc:"Bandiera UE — tariffe competitive",
-f7_desc:"Registro europeo in crescita",f8_desc:"Opzione di registro conveniente",f9_desc:"Registro centroamericano",
+f7_desc:"Bandiera centroamericana — supporto per la documentazione marittima",f8_desc:"Bandiera europea — supporto per la documentazione marittima",f9_desc:"Registro centroamericano",
 fb_specialist:"Specialisti",fb_available:"Disponibile",fb_eu:"Bandiera UE",
 portal_eyebrow:"Portale Clienti",portal_title_html:"Invia i tuoi documenti<br><em>in modo semplice e sicuro</em>",
 portal_sub:"Contattaci via email o WhatsApp e ti invieremo un link di accesso privato — il tuo spazio personale per caricare documenti e seguire la tua pratica.",
@@ -894,7 +904,7 @@ hero_eyebrow:"Unabhängige maritime Dokumentations- und Zertifizierungsdienste",
 hero_title_html:"Ihr Zugang zur<br><em>globalen maritimen</em><br>Compliance",
 hero_sub:"Wir vereinfachen bürokratische Hürden für Seeleute, Reeder und Unternehmen — mit Spezialisierung auf Panama (SEGUMAR).",
 hero_formula:"Eine klare Rechnung · Keine unnötigen Verzögerungen · Compliance-orientierter Support = Reibungslose Fahrt.",hero_cta1:"Dokumente hochladen →",hero_cta2:"Kontakt",hero_flags_label:"Wir unterstützen Seeleute mit Flaggendokumentation",
-stat1:"Flaggenstaaten",stat2:"Sprachen",stat3:"Online-Prozess",stat4:"Unabhängig",stat_sub:"Professionelle maritime Zertifizierungsdienste — wo auch immer Sie sind.",
+stat1_num:"Verschiedene",stat1:"Flaggen",stat2:"Sprachen",stat3:"Online-Prozess",stat4:"Unabhängig",stat_sub:"Professionelle maritime Zertifizierungsdienste — wo auch immer Sie sind.",
 services_eyebrow:"Unsere Leistungen",services_title_html:"Umfassende maritime<br><em>Compliance-Dienste</em>",
 services_sub:"Von einzelnen Seeleuten bis zur Flottenverwaltung — präzise und schnelle Bearbeitung aller Dokumente.",
 s1_title:"Maritime Dokumentation & Endorsements",s1_desc:"Vollständige Unterstützung für Seemannsdokumentation und Flaggenstaatenanforderungen gemäß internationalen Standards.",
@@ -907,13 +917,13 @@ s4_title:"Beglaubigte Übersetzungen",s4_desc:"Professionelle beglaubigte Übers
 s4_l1:"STCW-Zertifikate, Lizenzen & medizinische Dokumente",s4_l2:"Besatzungsverträge & Arbeitsdokumentation",s4_l3:"Technische & administrative Unterlagen",
 s5_title:"Compliance-Prüfung & Ausbildungsunterstützung",s5_desc:"Strukturierte Verifizierungs- und Beratungsleistungen für internationale maritime Standards.",
 s5_l1:"Prüfung von Fahrtzeiten & Zertifikaten",s5_l2:"Validierung ärztlicher Zeugnisse",s5_l3:"Beratung zu STCW-Pflichtausbildungen",s5_l4:"Unterstützung für Aufbau- und Sicherheitskurse",
-s6_title:"KI-gestützter Assistent",s6_desc:"Unser intelligenter Assistent begleitet Sie 24/7 in 6 Sprachen — sofortige Antworten und automatische Ablauferinnerungen.",
-s6_l1:"Verfügbar 24/7 in EN, ES, IT, DE, FR, 中文",s6_l2:"Dokumentenchecklisten nach Flagge und Zertifikat",s6_l3:"Automatische Ablaufwarnungen",
-flags_eyebrow:"Flaggenstaaten",flags_title_html:"Wir operieren unter<br><em style='color:var(--gold)'>6 großen Flaggenstaaten</em>",fb_active:"Aktiv",
-flags_sub:"Wir bieten vollständige maritime Dokumentation und Compliance-Unterstützung unter dem Panama-Register für zuverlässige Abläufe unserer Kunden.",
+s6_title:"Persönliche Betreuung durch unser Team",s6_desc:"Sprechen Sie direkt mit unserem Team und erhalten Sie klare Antworten, praktische Orientierung und persönliche Unterstützung während des gesamten maritimen Dokumentationsprozesses.",
+s6_l1:"Direkte Unterstützung durch unser Team",s6_l2:"Beratung zu Dokumenten und Anforderungen",s6_l3:"Persönliche Updates zu Ihrem Vorgang",
+flags_eyebrow:"Flaggenstaaten",flags_title_html:"Dokumentationsunterstützung für<br><em style='color:var(--gold)'>verschiedene Flaggenstaaten</em>",fb_active:"Aktiv",
+flags_sub:"Wir unterstützen die maritime Dokumentation für verschiedene Flaggenstaaten mit besonderer Expertise in Panama (SEGUMAR).",
 f1_desc:"Weltgrößtes Register — Spezialist über SEGUMAR",f2_desc:"2. größtes Register — schnelle Bearbeitung",f3_desc:"Wichtiges offenes Register — hohe Standards",
 f4_desc:"Karibische Flagge — weltweite Anerkennung",f5_desc:"EU-Flagge — Mittelmeeroperationen",f6_desc:"EU-Flagge — wettbewerbsfähige Gebühren",
-f7_desc:"Wachsendes europäisches Register",f8_desc:"Kostengünstige Registeroption",f9_desc:"Zentralamerikanisches Register",
+f7_desc:"Mittelamerikanischer Flaggenstaat — Unterstützung bei der maritimen Dokumentation",f8_desc:"Europäischer Flaggenstaat — Unterstützung bei der maritimen Dokumentation",f9_desc:"Zentralamerikanisches Register",
 fb_specialist:"Spezialist",fb_available:"Verfügbar",fb_eu:"EU-Flagge",
 portal_eyebrow:"Kundenportal",portal_title_html:"Dokumente einreichen<br><em>einfach &amp; sicher</em>",
 portal_sub:"Kontaktieren Sie uns per E-Mail oder WhatsApp — wir senden Ihnen einen persönlichen sicheren Zugangslink für Ihren privaten Dokumenten-Arbeitsbereich.",
@@ -941,7 +951,7 @@ hero_eyebrow:"Services Indépendants de Documentation et Certification Maritime"
 hero_title_html:"Votre accès à la<br><em>conformité maritime</em><br>mondiale",
 hero_sub:"Nous simplifions les démarches administratives pour permettre aux marins, armateurs et entreprises d'accéder rapidement aux opportunités mondiales — spécialistes Panama (SEGUMAR).",
 hero_formula:"Une Facture Claire · Zéro Délais Inutiles · Support Axé sur la Conformité = Navigation Fluide.",hero_cta1:"Déposer des Documents →",hero_cta2:"Nous Contacter",hero_flags_label:"Nous accompagnons les marins dans leur documentation",
-stat1:"Pavillons",stat2:"Langues",stat3:"Processus en Ligne",stat4:"Indépendant",stat_sub:"Services professionnels de certification maritime — où que vous soyez.",
+stat1_num:"Différents",stat1:"Pavillons",stat2:"Langues",stat3:"Processus en Ligne",stat4:"Indépendant",stat_sub:"Services professionnels de certification maritime — où que vous soyez.",
 services_eyebrow:"Nos services",services_title_html:"Services maritimes<br><em>complets et conformes</em>",
 services_sub:"Des marins individuels à la gestion de flotte — nous traitons chaque document avec précision et rapidité.",
 s1_title:"Documentation Maritime & Endorsements",s1_desc:"Accompagnement complet pour la documentation des marins et les exigences d'État du pavillon.",
@@ -954,13 +964,13 @@ s4_title:"Traductions Certifiées",s4_desc:"Traductions certifiées professionne
 s4_l1:"Certificats STCW, licences & documents médicaux",s4_l2:"Contrats d'emploi de la gente de mer",s4_l3:"Documents techniques & administratifs",
 s5_title:"Vérification Conformité & Formation",s5_desc:"Services structurés de vérification pour la conformité aux normes maritimes internationales.",
 s5_l1:"Vérification services à la mer & certifications",s5_l2:"Validation des certificats médicaux",s5_l3:"Orientation sur la formation STCW obligatoire",s5_l4:"Soutien aux cours avancés et de sécurité",
-s6_title:"Assistant Intelligent IA",s6_desc:"Notre assistant guide chaque démarche 24/7 en 6 langues — réponses instantanées et rappels automatiques d'expiration.",
-s6_l1:"Disponible 24/7 en EN, ES, IT, DE, FR, 中文",s6_l2:"Listes de documents par pavillon et certificat",s6_l3:"Alertes automatiques d'expiration",
-flags_eyebrow:"Pavillons",flags_title_html:"Nous opérons sous<br><em style='color:var(--gold)'>6 grands pavillons</em>",fb_active:"Actif",
-flags_sub:"Nous fournissons une documentation maritime complète et un support de conformité sous le registre de Panama pour des opérations fiables.",
+s6_title:"Assistance Personnalisée par Notre Équipe",s6_desc:"Échangez directement avec notre équipe pour obtenir des réponses claires, des conseils pratiques et une assistance personnalisée tout au long de vos démarches de documentation maritime.",
+s6_l1:"Assistance directe de notre équipe",s6_l2:"Conseils sur les documents et les exigences",s6_l3:"Suivi personnalisé de votre dossier",
+flags_eyebrow:"Pavillons",flags_title_html:"Assistance documentaire pour<br><em style='color:var(--gold)'>différents États du pavillon</em>",fb_active:"Actif",
+flags_sub:"Nous accompagnons les démarches de documentation maritime pour différents États du pavillon, avec une expertise particulière sur le Panama (SEGUMAR).",
 f1_desc:"Plus grand registre mondial — spécialistes via SEGUMAR",f2_desc:"2e registre — traitement rapide",f3_desc:"Grand registre ouvert — hauts standards",
 f4_desc:"Pavillon caraïbe populaire — reconnaissance mondiale",f5_desc:"Pavillon UE — opérations méditerranéennes",f6_desc:"Pavillon UE — tarifs compétitifs",
-f7_desc:"Registre européen en croissance",f8_desc:"Option d'enregistrement économique",f9_desc:"Registre centraméricain",
+f7_desc:"Pavillon d’Amérique centrale — assistance en documentation maritime",f8_desc:"Pavillon européen — assistance en documentation maritime",f9_desc:"Registre centraméricain",
 fb_specialist:"Spécialiste",fb_available:"Disponible",fb_eu:"Pavillon UE",
 portal_eyebrow:"Espace Client",portal_title_html:"Déposez vos documents<br><em>simplement &amp; en sécurité</em>",
 portal_sub:"Contactez-nous par e-mail ou WhatsApp — nous vous enverrons un lien d'accès personnel sécurisé pour votre espace de travail privé.",
@@ -988,7 +998,7 @@ hero_eyebrow:"国际海事代理机构",
 hero_title_html:"您通往<br><em>全球海事合规</em><br>的门户",
 hero_sub:"简化行政程序，帮助海员、船东和海事公司迅速获得全球机遇——专注于巴拿马（SEGUMAR）。",
 hero_formula:"一份清晰发票 · 零不必要延误 · 合规支持 = 顺畅航行。",hero_cta1:"上传文件 →",hero_cta2:"联系我们",hero_flags_label:"为海员提供船旗文件支持",
-stat1:"船旗国",stat2:"语言",stat3:"在线流程",stat4:"独立服务",stat_sub:"专业海事认证服务——无论您身在何处。",
+stat1_num:"不同",stat1:"船旗",stat2:"语言",stat3:"在线流程",stat4:"独立服务",stat_sub:"专业海事认证服务——无论您身在何处。",
 services_eyebrow:"我们的服务",services_title_html:"全面的海事<br><em>合规服务</em>",
 services_sub:"从个人海员到完整船队管理——我们精准、快速地处理所有文件、证书和注册事宜。",
 s1_title:"海事文件与船员背书",s1_desc:"为海员文件和船旗国要求提供全面支持，完全符合国际标准。",
@@ -1001,13 +1011,13 @@ s4_title:"认证翻译服务",s4_desc:"所有海事和技术文件的专业认�
 s4_l1:"STCW证书、执照及医疗文件",s4_l2:"船员雇佣合同文件",s4_l3:"技术与行政海事记录",
 s5_title:"合规核查与培训支持",s5_desc:"结构化核查和咨询服务，支持船员符合国际海事标准。",
 s5_l1:"海上服务与证书有效性核查",s5_l2:"医疗证书验证",s5_l3:"STCW强制培训指导",s5_l4:"高级及安全相关课程支持",
-s6_title:"AI智能助手",s6_desc:"我们的智能助手24/7以6种语言指导每项程序——即时答复、文件清单和到期提醒。",
-s6_l1:"24/7提供EN、ES、IT、DE、FR、中文服务",s6_l2:"按船旗和证书类型提供文件清单",s6_l3:"自动到期提醒",
-flags_eyebrow:"船旗国",flags_title_html:"我们在<br><em style='color:var(--gold)'>6个主要船旗国运营</em>",fb_active:"在运营",
-flags_sub:"我们在巴拿马注册机构下提供完整的海事文件和合规支持，确保为客户提供可靠、高效的运营。",
+s6_title:"专属人工团队支持",s6_desc:"您可以直接联系我们的团队，获取清晰答复、实用指导以及贯穿整个海事文件办理流程的个性化协助。",
+s6_l1:"由我们的团队成员直接提供协助",s6_l2:"文件及申请要求指导",s6_l3:"您的申请进度个性化更新",
+flags_eyebrow:"船旗国",flags_title_html:"为<br><em style='color:var(--gold)'>不同船旗国</em>提供文件支持",fb_active:"在运营",
+flags_sub:"我们为不同船旗国提供海事文件支持，并专注于巴拿马（SEGUMAR）相关业务。",
 f1_desc:"全球最大注册机构——通过SEGUMAR专业服务",f2_desc:"第二大注册机构——快速处理",f3_desc:"主要开放注册机构——高国际标准",
 f4_desc:"流行加勒比船旗——全球认可",f5_desc:"欧盟船旗——地中海业务",f6_desc:"欧盟船旗——具竞争力的费用",
-f7_desc:"成长中的欧洲注册机构",f8_desc:"经济型注册选择",f9_desc:"中美洲注册机构",
+f7_desc:"中美洲船旗国——海事文件支持",f8_desc:"欧洲船旗国——海事文件支持",f9_desc:"中美洲注册机构",
 fb_specialist:"专家",fb_available:"可用",fb_eu:"欧盟船旗",
 portal_eyebrow:"客户门户",portal_title_html:"简单安全地<br><em>提交您的文件</em>",
 portal_sub:"通过电子邮件或WhatsApp联系我们，我们将向您发送个人安全访问链接——您的私人工作空间，用于上传文件和跟踪案件。",
